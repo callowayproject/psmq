@@ -13,8 +13,11 @@ def conn() -> Iterator[Redis]:
     # Not redislite: it bundles Redis 6.2, which has no functions.
     url = os.environ.get("PSMQ_TEST_REDIS_URL")
     if not url:
-        pytest.fail("Set PSMQ_TEST_REDIS_URL to a Redis 7 database that the tests may erase.")
+        pytest.fail("Set PSMQ_TEST_REDIS_URL to a Redis 7 server whose database and functions the tests may erase.")
+    server = Redis.from_url(url)
+    server.flushdb()
+    server.function_flush("SYNC")  # psmq refuses to load its library twice.
     connection = get_redis_from_url(url)
-    connection.flushdb()
     yield connection
     connection.close()
+    server.close()

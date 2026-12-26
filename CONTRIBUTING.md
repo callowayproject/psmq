@@ -21,7 +21,7 @@ uv sync --all-extras
 
 ### Run tests
 
-Tests need a Redis server of version 7 or later. They erase the database that the URL names:
+Tests need a Redis server of version 7 or later. They erase the database that the URL names, and all functions on that server:
 ```
 PSMQ_TEST_REDIS_URL=redis://localhost:6379/15 uv run pytest
 ```
