@@ -15,19 +15,15 @@ git clone https://github.com/callowayproject/psmq.git
 # Enter the repository
 cd psmq
 
-# Create then activate a virtual environment
-python -m venv venv
-source venv/bin/activate
-
-# Install the development requirements
-python -m pip install -r requirements/dev.txt
+# Create a virtual environment with the development requirements. It needs https://docs.astral.sh/uv/
+uv sync --all-extras
 ```
 
 ### Run tests
 
-Once setup, you should be able to run tests:
+Tests need a Redis server of version 7 or later. They erase the database that the URL names:
 ```
-pytest
+PSMQ_TEST_REDIS_URL=redis://localhost:6379/15 uv run pytest
 ```
 
 ## Install Pre-commit Hooks
