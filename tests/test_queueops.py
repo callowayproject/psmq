@@ -3,8 +3,8 @@
 import datetime
 
 import pytest
-from msgpack import unpackb
 from redis.client import Redis
+from umsgpack import unpackb
 
 from psmq import queue_ops
 

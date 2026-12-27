@@ -11,13 +11,13 @@ class TestStreamMessage:
 
     def test_returns_a_value_from_attribute(self):
         """Test getting attributes from a StreamMessage."""
-        message = stream.StreamMessage("0-0", ["key", "value"])
+        message = stream.StreamMessage(b"0-0", [b"key", b"value"])
         assert message.message_id == "0-0"
         assert message.key == "value"
 
     def test_raises_attribute_error_for_missing_key(self):
         """Test getting an attribute that doesn't exist."""
-        message = stream.StreamMessage("0-0", ["key", "value"])
+        message = stream.StreamMessage(b"0-0", [b"key", b"value"])
         with pytest.raises(AttributeError):
             _ = message.nonexistent_key
 
