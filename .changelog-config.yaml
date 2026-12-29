@@ -108,21 +108,30 @@ release_hint_rules:
     branch: ^((?!master|main).)*$
   - match_result: patch
     no_match_result: no-release
+    path: pyproject.toml
+    branch: master|main
+  - match_result: patch
+    no_match_result: no-release
     grouping: Other
+    path: psmq/*
     branch: master|main
   - match_result: patch
     no_match_result: no-release
     grouping: Fixes
+    path: psmq/*
     branch: master|main
   - match_result: minor
     no_match_result: no-release
     grouping: Updates
+    path: psmq/*
     branch: master|main
   - match_result: minor
     no_match_result: no-release
     grouping: New
+    path: psmq/*
     branch: master|main
   - match_result: major
     no_match_result: no-release
     grouping: Breaking Changes
+    path: psmq/*
     branch: master|main
